@@ -23,7 +23,7 @@ The 86d codebase is split across two sibling repos. `docs/` is a third sibling a
 - **Target product behavior and vocabulary:** `../context/86d/README.md`. Follow its reading route for architecture, commercial terms, agents, and launch claims. Module storage kinds and isolation authority live in `../context/86d/contexts/store-runtime/module-system.md`; this site projects shipped behavior, not the full contract.
 - **Current implementation:** the source and tests below. Verify them before claiming a Feature exists, is available, or behaves a certain way.
   - **Framework** (Modules, CLI, Templates, runtime, registry): `../86d-store/`. CLI commands, flags, behavior: `../86d-store/packages/cli/src/commands/`. Module names, options, contracts: `../86d-store/modules/<name>/src/` and `../86d-store/apps/registry/registry.json`. Template structure: `../86d-store/templates/<name>/`. Framework environment variables: `../86d-store/.env.example`.
-  - **86d.app and Control Plane** (86d Accounts, Businesses, Store lifecycle, provisioning, Cloud billing, agents): `../86d-app/`. Platform environment variables and provisioning behavior: `../86d-app/.env.example` and `../86d-app/packages/api/src/router/provisioning.ts`.
+  - **86d.app and Control Plane** (86d Accounts, Businesses, Store lifecycle, provisioning, Cloud billing, agents): `../86d-app/`. Platform environment variables and provisioning behavior: `../86d-app/.env.example` and `../86d-app/packages/api/src/router/provisioning/router.ts`.
 
 When target context and code differ, document the current behavior accurately or label future behavior clearly. Never present a target decision as shipped. Never keep a stale implementation claim because an older page says it is current.
 
