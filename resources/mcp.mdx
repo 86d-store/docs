@@ -11,7 +11,7 @@ The Docs MCP server gives an AI client structured access to this documentation: 
 
 If you are an agent, search first and then read the whole page before acting on it. A matched snippet regularly omits the warning that would have changed your answer.
 
-Authorized product operations through [Remote OAuth MCP](/concepts/agentic-design) are still being built. There is no public product-operation endpoint or tool catalog today.
+A separate [Console product MCP](/guides/agent-connection) endpoint is implemented for pre-registered OAuth pilot clients. It is not this server. Do not send Docs MCP a Console token, and do not treat Docs MCP as a product-operation transport.
 
 For how to build on 86d rather than how to read about it, install the [agent skills](/resources/skills). They are a separate mechanism and reach nothing at runtime.
 
@@ -87,6 +87,7 @@ Drop the `.mdx` extension to turn a filesystem path into a URL:
 
 ## Related pages
 
+- [Connect an agent to 86d](/guides/agent-connection)
 - [How agents work with 86d](/concepts/agentic-design)
 - [CLI overview](/cli/overview)
 - [What is 86d?](/introduction)

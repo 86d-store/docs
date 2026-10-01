@@ -48,7 +48,7 @@ Working against [86d.app](/concepts/architecture), the managed plane. The body i
 | `command-contract.md` | Reads or implements the wire contract: request and receipt shapes, the failure catalog and which two codes retry, Change Set fields, approval and confirmation binding, the conformance pin |
 | `managed-runtime.md` | Makes a Store Runtime work under managed operation: what it receives, workload identity, the hostname rule, Control Plane outage behavior |
 
-This skill spends a section saying what does not exist. There is no public product-operation API, no Remote OAuth MCP endpoint, and no tool catalog. An agent that assumes one writes code that reads correctly and fails only against production, so the skill tells it to report the gap instead. See [agent operations](/concepts/agentic-design) for the current position.
+This skill describes the managed authority boundary, not a runtime connection. The current [Console product MCP](/guides/agent-connection) endpoint is implemented for pre-registered pilot clients only. General client onboarding and the broad commerce tool catalog are not available. Read [agent operations](/concepts/agentic-design) for the current boundary before relying on older skill copy.
 
 ## How the skills fit with the other tools
 
@@ -56,10 +56,11 @@ This skill spends a section saying what does not exist. There is no public produ
 | --- | --- |
 | Skills | Tell an agent how to build correctly before it writes |
 | [Docs MCP server](/resources/mcp) | Search and read these pages, read-only |
+| [Console product MCP](/guides/agent-connection) | Implemented OAuth pilot endpoint for pre-registered clients: one selected store and four tools; identity updates require human approval |
 | [86d CLI](/cli/overview) | Configure and inspect a Store Runtime on your machine |
 | Repository tools | Read the code, edit files, run tests, use git |
 
-None of them can read or change a live [Business](/resources/glossary#business), Store, [Order](/modules/orders), [Payment](/modules/payments), or deployment.
+Skills and Docs MCP cannot read or change a live [Business](/resources/glossary#business), store, [Order](/modules/orders), [Payment](/modules/payments), or deployment. The Console product MCP endpoint is limited to the pilot grant and tool list above. The CLI and repository tools act on the working copy you choose.
 
 ## What a skill will not do for you
 
@@ -77,6 +78,7 @@ Open an issue or a pull request on [86d-store/skills](https://github.com/86d-sto
 
 ## Related pages
 
+- [Connect an agent to 86d](/guides/agent-connection)
 - [How agents work with 86d](/concepts/agentic-design)
 - [Docs MCP server](/resources/mcp)
 - [Use the 86d CLI](/cli/overview)
