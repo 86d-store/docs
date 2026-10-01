@@ -1,16 +1,16 @@
 ---
 title: "How agents work with 86d"
-description: "What an agent can do with 86d today, what the planned Command and Change Set model will allow, and where a human still has to say yes."
+description: "What an agent can do with 86d today, including the bounded Console MCP pilot, what the broader Command and Change Set model will allow, and where a human still has to say yes."
 sidebarTitle: "Agent operations"
 ---
 
 <Warning>
-  **In development.** Authorized product operations through [Remote OAuth MCP](/resources/glossary#remote-oauth-mcp) do not exist yet. What works today is read-only. See [maturity levels](/resources/versioning).
+  **In development.** A bounded [Console product MCP](/guides/agent-connection) endpoint is implemented for pre-registered pilot clients. Broader commerce tools, general client onboarding, and the launch Agent pass are not proven. See [maturity levels](/resources/versioning).
 </Warning>
 
 The point of 86d is that you can hand real operating work to an agent without handing it the keys. Repricing, restocking, running a promotion, issuing a refund: an agent proposes, you see exactly what changes, and the system keeps a record of who decided what.
 
-None of that is live yet. This page separates what an agent can do with 86d today from the model that is being built, so nobody wires a production Store against a promise.
+The broad commerce surface (Orders, Payments, Inventory, provisioning, billing) is still being built. The pilot endpoint is not a general merchant connection path. This page separates the limited implementation from the planned model.
 
 ## What works today
 
@@ -18,20 +18,23 @@ None of that is live yet. This page separates what an agent can do with 86d toda
 | --- | --- |
 | [Agent skills](/resources/skills) | Load the 86d.store Module contract and the 86d.app authority boundary before writing code |
 | [Docs MCP server](/resources/mcp) | Search and read these pages |
+| [Console product MCP](/guides/agent-connection) | Implemented OAuth pilot endpoint for pre-registered clients: four tools for one selected store |
 | [86d CLI](/cli/overview) | Configure and inspect a Store Runtime on your machine |
 | Repository tools | Read the code, edit files, run tests, use git |
 
 The Docs MCP server is read-only. It cannot see or change a Business, a Store, an [Order](/modules/orders), a [Payment](/modules/payments), or a deployment. Do not send it credentials.
 
+Console product MCP is OAuth-protected at the URL shown on the signed-in 86d Console **Agent access** page. Only pre-registered pilot clients can connect. Dynamic client registration is disabled. The implemented tool catalog has four store tools scoped to one selected store (`store:read` / `store:update`). The client reads `86d://agent/store` to find its granted store ID. Store identity changes require human review and exact approval in 86d Console. See [Connect an agent to 86d](/guides/agent-connection).
+
 The skills are Markdown. They run no code and hold no credentials, and installing one changes what an agent knows before it starts, not what it can reach.
 
-## Remote OAuth MCP, when it exists
+## Remote OAuth MCP
 
-Remote OAuth MCP is the planned transport for authorized product operations: OAuth authorization code with PKCE, short-lived scoped access tokens, rotating refresh tokens, revocation, and an actor identity that lands in the audit log. Its tools will call the same versioned [Commands](/resources/glossary#command) that 86d Console calls, so an agent and a person doing the same thing produce the same record.
+[Remote OAuth MCP](/resources/glossary#remote-oauth-mcp) is the target authenticated transport for authorized product operations: OAuth authorization code with PKCE, short-lived scoped access tokens, rotating refresh tokens, revocation, and an auditable actor identity. The pilot implementation calls the same versioned [Commands](/resources/glossary#command) used by 86d Console.
+
+The bounded Console product MCP endpoint implements only part of that target. General onboarding, production-wide deployment, and broad commerce tools are not proven. The `/86d` skill remains planned as a thin guide over the full Command contract, teaching a model how to find the connection and read a result. Product behavior lives in the Command layer, never in the skill. That planned skill is separate from the published [agent skills](/resources/skills), which teach an agent how to build on 86d and reach nothing at runtime.
 
 The shared wire contract and conformance digest live in the open-source package `@86d-store/contracts` (`command`, `change-set`, and `conformance` entry points). Both planes pin an exact package version and verify the embedded SHA-256 digest before serving Commands. A mismatch fails closed. Raw tRPC stays a private transport; it is not an agent or cross-plane interface.
-
-There is no public Remote OAuth MCP endpoint, authorization flow, or tool catalog today. The `/86d` skill is planned as a thin guide over that Command contract, teaching a model how to find the connection and read a result. Product behavior lives in the Command layer, never in the skill. That planned skill is separate from the published [agent skills](/resources/skills), which teach an agent how to build on 86d and reach nothing at runtime.
 
 ## The planned model
 
@@ -62,6 +65,8 @@ A Change Set shows you the whole picture before anything lands:
 
 Your approval binds to that exact Change Set. The agent cannot edit it afterward. If something else changed underneath in the meantime, the Change Set becomes conflicted and has to be regenerated. Nothing silently overwrites newer state.
 
+The Console MCP pilot implements a Change Set for store identity updates. A person opens the returned review URL and approves the exact proposal in 86d Console before the agent can apply it. The agent cannot approve its own proposal.
+
 ## Three levels of human involvement
 
 | Level | What it covers |
@@ -87,14 +92,16 @@ A tool call that returned successfully proves the call succeeded. It does not pr
 ## Using the current tools
 
 1. Install the [agent skills](/resources/skills) for the side you are working on.
-2. Connect an MCP-compatible client to the [Docs MCP server](/resources/mcp).
-3. Search for the smallest page that answers the question.
-4. Read the whole page before acting on it.
-5. Check any implementation claim against the current source and tests.
-6. Use the [CLI](/cli/overview) only against the working copy you mean to change.
+2. Connect an MCP-compatible client to the [Docs MCP server](/resources/mcp) for documentation.
+3. For the Console product MCP pilot, follow [Connect an agent to 86d](/guides/agent-connection). Only pre-registered clients can authenticate.
+4. Search for the smallest page that answers the question.
+5. Read the whole page before acting on it.
+6. Check any implementation claim against the current source and tests.
+7. Use the [CLI](/cli/overview) only against the working copy you mean to change.
 
 ## Related pages
 
+- [Connect an agent to 86d](/guides/agent-connection)
 - [Agent skills](/resources/skills)
 - [Docs MCP server](/resources/mcp)
 - [Use the 86d CLI](/cli/overview)

@@ -25,13 +25,15 @@ Four names get confused, so here they are side by side:
 flowchart LR
   H["Merchant"] --> U["86d Console"]
   U --> C["Control Plane"]
-  A["Agent (planned)"] --> C
+  A["Agent (limited MCP implementation)"] --> C
   H --> M["Store Admin"]
   C -->|"operates a managed deployment"| S
   S["86d.store Store Runtime"] --> M
   S --> F["Storefront"]
   S --> D["Store commerce database"]
 ```
+
+A bounded [Console product MCP](/guides/agent-connection) endpoint is implemented for pre-registered OAuth pilot clients and one selected store. General client onboarding and production deployment are not proven. Docs MCP stays a separate, unauthenticated, read-only documentation surface.
 
 ## Who owns what
 
@@ -42,7 +44,7 @@ flowchart LR
 
 That split is why 86d can promise your data is portable. The Control Plane knows your Store exists, which plan it is on, and whether its deployment is healthy. It does not know what you sell.
 
-Under the planned [Command](/concepts/agentic-design) model, each side also owns the audit record for the facts it changes. The Control Plane can coordinate work that crosses both, and the coordination record references the commerce record rather than copying it.
+Under the planned [Command](/concepts/agentic-design) model, each side owns the audit record for the facts it changes. A narrow Control Plane pilot is implemented; the broader catalog remains in development. The Control Plane can coordinate work that crosses both, and the coordination record references the commerce record rather than copying it.
 
 [How commerce records relate](/concepts/commerce-model) covers the Order, Payment, Fulfillment, and Shipping boundaries in detail.
 
@@ -114,5 +116,6 @@ Provider secrets stay server-side. Browser input and agent output never become t
 - [How commerce records relate](/concepts/commerce-model)
 - [How Connections route provider work](/concepts/connections)
 - [How agents work with 86d](/concepts/agentic-design)
+- [Connect an agent to 86d](/guides/agent-connection)
 - [Glossary](/resources/glossary)
 - [Versioning and maturity](/resources/versioning)

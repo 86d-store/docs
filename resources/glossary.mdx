@@ -82,7 +82,7 @@ What a Shopper has picked out. Contents and totals are estimates. Checkout recal
 
 ## Change Set
 
-A reviewable proposal grouping related draft changes, frozen against the exact revisions used to prepare it. Approval binds to that exact Change Set. Planned. See [How agents work with 86d](/concepts/agentic-design).
+A reviewable proposal grouping related draft changes, frozen against the exact revisions used to prepare it. Approval binds to that exact Change Set. The Console MCP pilot uses Change Sets for Store identity updates; the broader catalog remains in development. See [Connect an agent to 86d](/guides/agent-connection) and [How agents work with 86d](/concepts/agentic-design).
 
 ## Channel
 
@@ -102,7 +102,7 @@ The `86d` command-line tool: local setup, Module and Template operations, code g
 
 ## Command
 
-One authorized business operation, versioned, idempotent, and audited by whichever plane owns the fact it changes. Planned. See [How agents work with 86d](/concepts/agentic-design).
+One authorized business operation, versioned, idempotent, and audited by whichever plane owns the fact it changes. The Console MCP pilot exposes a narrow Command set for one Store; the broader catalog remains in development. See [Connect an agent to 86d](/guides/agent-connection) and [How agents work with 86d](/concepts/agentic-design).
 
 ## Confirmation
 
@@ -126,7 +126,7 @@ A maturity level. The capability still works, cannot be newly enabled by default
 
 ## Docs MCP server
 
-The read-only server that serves these pages to agents. Separate from Remote OAuth MCP, and incapable of touching a Store. See [Docs MCP server](/resources/mcp).
+The read-only server that serves these pages to agents. Separate from Remote OAuth MCP (including the Console product MCP pilot), and incapable of touching a Store. See [Docs MCP server](/resources/mcp).
 
 ## Enterprise
 
@@ -262,7 +262,7 @@ Service funds a Business added to its 86d Balance. They do not expire, and unuse
 
 ## Remote OAuth MCP
 
-The planned authenticated transport for agents performing product operations. In development, and separate from the read-only Docs MCP server. See [How agents work with 86d](/concepts/agentic-design).
+The target authenticated transport for agents performing product operations. A bounded Console product MCP endpoint is implemented for pre-registered pilot clients (OAuth authorization code with PKCE, dynamic client registration disabled, four store tools on one selected store). The client reads the grant-scoped `86d://agent/store` resource, and a person approves a proposed identity change through its Console review link. General client onboarding, broad commerce tools, and the launch Agent pass remain unproven. It is separate from the read-only Docs MCP server. See [Connect an agent to 86d](/guides/agent-connection) and [How agents work with 86d](/concepts/agentic-design).
 
 ## Shipping
 
@@ -348,5 +348,6 @@ Rotation, revocation, and evidence are incomplete. This is not Stable. See [mana
 - [How commerce records relate](/concepts/commerce-model)
 - [How Connections route provider work](/concepts/connections)
 - [How agents work with 86d](/concepts/agentic-design)
+- [Connect an agent to 86d](/guides/agent-connection)
 - [Versioning and maturity](/resources/versioning)
 - [Common questions](/resources/faq)

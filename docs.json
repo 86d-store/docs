@@ -96,7 +96,8 @@
               "guides/customizing-templates",
               "guides/payment-integrations",
               "guides/channel-integrations",
-              "guides/migrating-from-shopify"
+              "guides/migrating-from-shopify",
+              "guides/agent-connection"
             ]
           },
           {
