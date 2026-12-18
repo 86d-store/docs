@@ -164,6 +164,8 @@ python3 -c "import re,sys,glob;[sys.exit(1) for f in glob.glob('**/*.mdx',recurs
 
 Agents keep all work _local_. Do not use `git push`, `gh`, PR tooling, branch-upload tools, or any command that publishes or rewrites remote history.
 
+CodeRabbit reviews draft pull requests. Every pull request an agent opens must carry the labels that match it (Isaiah, Dec 17, 2026). Labels that make CodeRabbit review a PR: `feature`, `infra`, `ready`, `pos`, `payments`. Labels that make CodeRabbit skip a PR: `wip`, `bug`, `smol`, `debt`. In CodeRabbit's configuration these are written `!wip`, `!bug`, `!smol`, `!debt`, where `!` means exclude; the GitHub label itself has no `!`. Apply at least the label that fits.
+
 Every commit follows [Conventional Commits](https://www.conventionalcommits.org/) with a required scope: `type(scope): subject` — imperative, lowercase subject, no trailing period, under 72 characters when possible. Husky and commitlint enforce the format locally. See `CONTRIBUTING.md` for the full contributor guide.
 
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
